@@ -1,116 +1,157 @@
-# Consent-O-Matic
+# Upod cookie banner rules
 
-<table><tr><td>
-   <picture>
-     <source srcset="Extension/logo.svg" width="150" media="(width >= 710px)">
-     <img src="Extension/logo.svg" width="550" alt="">
-   </picture>
-</td><td>
-   <div>
-      <a href="https://chromewebstore.google.com/detail/consent-o-matic/mdjildafknihdffpkfmmpnpoiajfjnjd">
-         <picture>
-            <source srcset="https://i.imgur.com/XBIE9pk.png" height="60" media="(width >= 710px)">
-            <img src="https://i.imgur.com/XBIE9pk.png" width="56%" alt="Chrome Web Store (also for Chromium-based browsers)">
-         </picture>
-      </a>
-      <a href="https://addons.mozilla.org/en-US/firefox/addon/consent-o-matic/">
-         <picture>
-            <source srcset="https://i.imgur.com/ZluoP7T.png" height="60" media="(width >= 710px)">
-            <img src="https://i.imgur.com/ZluoP7T.png" width="41%" alt="Firefox add-ons">
-         </picture>
-      </a>
-   </div>
-   <div>
-      <a href="https://apps.apple.com/us/app/consent-o-matic/id1606897889">
-         <picture>
-            <source srcset="https://i.imgur.com/LC92P1Y.png" height="60" media="(width >= 710px)">
-            <img src="https://i.imgur.com/LC92P1Y.png" width="56%" alt="Mac App Store for Safari on iOS and macOS">
-         </picture>
-      </a>
-      <a href="https://microsoftedge.microsoft.com/addons/detail/consentomatic/eflcfflijdiekjkegjghbchoncjhfkda">
-         <picture>
-            <source srcset="https://i.imgur.com/Jog9cQP.png" height="60" media="(width >= 710px)">
-            <img src="https://i.imgur.com/Jog9cQP.png" width="41%" alt="Microsoft Store for Edge">
-         </picture>
-      </a>
-   </div>
-</td></tr></table>
+Rules for handling cookie banners (consent management platforms, or CMPs),
+maintained by Utonomy for the Upod browser extension. Anyone may use them under
+the MIT licence.
 
-Most websites today want to process your data and ask for consent using cookie banners. While these banners are meant to give you control, in practice they often result in repetitive and time-consuming clicks—especially if your browser clears cookies when you close it. The same banner reappears, and you find yourself making the same choices again and again.
+## Where this comes from
 
-Consent-O-Matic is a browser extension designed to solve this problem. Developed by the Centre for Advanced Visualization and Interaction (CAVI) at Aarhus University, the tool automatically handles consent banners on your behalf. After you set your preferences during installation, Consent-O-Matic will recognize many common Consent Management Platform (CMP) banners, apply your choices, and confirm with a little checkmark next to the extension icon.
+This repository started as a fork of
+[Consent-O-Matic](https://github.com/cavi-au/Consent-O-Matic) by CAVI, Aarhus
+University. Consent-O-Matic is a browser extension with a rule engine and a
+set of rules. We kept the rules and their format and have added many rules
+since, mostly for Dutch and European sites. Upod runs them with its own engine,
+which was ported from Consent-O-Matic's. That's why the extension code is no
+longer here.
 
-Because Consent-O-Matic is an open-source project, anyone can contribute to its improvement by [adding new rules, updating old rules](#extending-consent-o-matic), or updating documentation. This collaborative approach ensures that the extension keeps pace with the constantly changing landscape of online consent banners—and makes it easier for everyone to safeguard their data with less hassle.
+In this README, "Consent-O-Matic classic" means the original extension.
 
+## Compatibility with Consent-O-Matic classic
 
-### Further reading
-#### Academic Papers
-- [Nouwens, M., Liccardi, I., Veale, M., Karger, D., & Kagal, L. (2020, April). Dark patterns after the GDPR: Scraping consent pop-ups and demonstrating their influence. In Proceedings of the 2020 CHI conference on human factors in computing systems](https://doi.org/10.1145/3313831.3376321). [Open source PDF](https://arxiv.org/pdf/2001.02479.pdf)
-- [Nouwens, M., Bagge, R., Kristensen, J. B., & Klokmose, C. N. (2022, April). Consent-o-Matic: Automatically answering consent pop-ups using adversarial interoperability. In CHI Conference on Human Factors in Computing Systems Extended Abstracts](https://doi.org/10.1145/3491101.3519683) [Open source PDF](https://web.archive.org/web/20220505144232id_/https://dl.acm.org/doi/pdf/10.1145/3491101.3519683)
-- [Nouwens, M., Kristensen, J. B., Maalt, K., & Bagge, R. (2025, April). A Cross-Country Analysis of GDPR Cookie Banners and Flexible Methods For Scraping Them. In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems](https://doi.org/10.1145/3706598.3713648)
+The rule format is a **superset** of the classic format:
 
-#### Other mentions
-- Recommended by the Dutch Data Protection Authority: [Privacy risks and protecting your privacy when accepting cookies](https://www.autoriteitpersoonsgegevens.nl/en/themes/internet-and-smart-devices/cookies/privacy-risks-and-protecting-your-privacy-when-accepting-cookies)
-- Recommended by Mozilla: [Top anti-tracking extensions](https://addons.mozilla.org/blog/top-anti-tracking-extensions/)
-- [Open-Source ‘Consent-O-Matic’ Tool Lets Anyone Automatically Stop Websites From Tracking Them (Vice, September 2022)](https://www.vice.com/en/article/y3p5q5/open-source-consent-o-matic-tool-lets-anyone-automatically-stop-websites-from-tracking-them)
-- [How to stop annoying cookie pop-ups from ruining your browsing (TheNextWeb, May 2022)](https://thenextweb.com/news/how-to-stop-cookie-pop-ups-from-ruining-your-browsing)
-- [How to Avoid Those Infuriating Cookie Pop-Ups (Wired, 2021)](https://www.wired.com/story/avoid-cookie-popups-gdpr/)
-- [Virksomheder narrer brugerne til mere dataovervågning (PROSA, March 2020, in Danish)](https://www.prosa.dk/artikel/virksomheder-narrer-brugerne-til-mere-dataovervaagning/)<sup>[\[Internet Archive\]](https://web.archive.org/web/20200511044414/https://www.prosa.dk/artikel/virksomheder-narrer-brugerne-til-mere-dataovervaagning/)</sup>
-- [Accepterer du cookies? Her er fire metoder til at undgå overvågning på nettet (DR, January 2020, in Danish)](https://www.dr.dk/nyheder/viden/teknologi/accepterer-du-cookies-her-er-fire-metoder-til-undgaa-overvaagning-paa-nettet)
+- Every classic rule works here unchanged.
+- Today the formats are identical, so every rule here also works in classic.
+- The format only ever grows. New options get documented below, under
+  [Additions to the format](#additions-to-the-format), and existing options
+  never change meaning. A rule that uses an addition is ignored or only
+  partly handled by classic.
 
-## Compatible CMPs
-
-Consent-O-Matic currently works with more than 200 CMPs (see full list [here](https://github.com/cavi-au/Consent-O-Matic/tree/master/rules)), including major platforms like UserCentrics, CookieBot, OneTrust, as well as cookie banners for specific websites. 
-
-## Privacy
-
-Consent-O-Matic uses the following set of permissions in the browser when installed:
-
-* Access to read all pages - It searches each page you visit for consent-related popups that it knows how to handle
-* Information about tab URLs - You can turn the extension on/off on a page-by-page basis by clicking the icon. To check if it is enabled it needs to know the address of the page you are visiting
-* Storage - Your preferences and settings are stored directly in your browser
-
-The extension only communicates with the web in two situations:
-
-* When fetching and updating rule lists
-* When you report a website as not working through the extension icon menu (the **Let us know!** button)
-
-The URL of the website reported through the extension icon is [sent](https://github.com/cavi-au/Consent-O-Matic/blob/master/Extension/popup.js#L50) to a website hosted by Aarhus University in the form of a URI-encoded query string (e.g., LinkedIn will be reported as `https://gdprconsent.projects.cavi.au.dk/report.php?url=www.linkedin.com`). 
-
-## Installation
-
-We highly recommend installing directly through the official extension store of your browser ([mentioned at the top](#consent-o-matic)). Installing through the official channels will automatically keep you up-to-date with new versions when they are released.
-
-It is also possible to get the extension by other means.
-
-### Installing from Archived Release
-
-As an alternative to extension stores you can manually download and extract one of the published versions from the [Releases](https://github.com/cavi-au/Consent-O-Matic/releases) page on Github.
-
-If you do that you have to use the developer feature of the browser to [Load Unpacked](https://developer.chrome.com/docs/extensions/mv3/getstarted/development-basics/#load-unpacked) (Chrome) or [Load Temporary Addon](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Your_first_WebExtension#installing) (Firefox) and point it at the manifest.json in the unpacked zip-directory.
-
-### Building from Source
-
-Lastly, if you intend to review or make changes to the code, you can build and install directly from the source code:
+To use these rules in Consent-O-Matic classic, open "More add-on settings",
+then "Rule lists", and add:
 
 ```
-git clone https://github.com/cavi-au/Consent-O-Matic.git
-cd Consent-O-Matic
-npm install
+https://raw.githubusercontent.com/Utonomy/Consent-O-Matic/master/rules-list.json
 ```
 
-and then run one of ```npm run build-firefox``` or ```npm run build-chromium``` or ```npm run build-safari```
+That list references every rule file. To use only some rules, add the raw URLs
+of those rule files instead.
 
-For Firefox or Chromium you can now proceed as above for installing release archives but point the browser at the `build` folder or a folder where you extracted the zip from build/dist/. Safari requires loading the XCode project to further build an app.
+## What is here
 
-We do not recommend installing from source.
+- `rules/`: one JSON file per CMP or site. Each file is an object of rules,
+  keyed by rule name.
+- `rules.schema.json`: the JSON schema every rule file is checked against.
+  Add `"$schema": "../rules.schema.json"` to a rule file to get validation and
+  completion in your editor.
+- `rules-list.json`: the list for Consent-O-Matic classic, with one reference
+  per rule file. It is generated by `scripts/build-rules-list.mjs`.
 
-## Extending Consent-O-Matic
+After adding, renaming or removing a rule file, update the list:
 
-If your favorite CMP is missing from the current list, feel free to either create a custom list that you can add (click the extension icon in your browser, click "More add-on settings", click "Rule lists", and enter the URL of your custom list.). If you **really** want to contribute, feel free to create a Pull Request while you're at it.
+```bash
+node scripts/build-rules-list.mjs
+```
 
-Users can send reports when rules for specific websites are not working. The full list of reported URLs is available [here](https://gdprconsent.projects.cavi.au.dk/reports.php). The number indicates how many times the URL was reported. This list currently does not show if/when the rules for a URL have been checked/adjusted, so always verify whether the rule is still broken/missing before you start working on it. 
+A CI check fails when the list is out of date.
 
+## Additions to the format
+
+None yet. Every option our rules use also exists in classic.
+
+## Features classic supports but never documented
+
+The classic engine understands more than its documentation describes, and many
+rules here depend on that. These features behave the same in classic and in
+Upod.
+
+### Methods
+
+- **`UTILITY`**: a rule whose only method is `UTILITY` runs that one method
+  and lets the engine keep looking for other banners. Use it for one step of
+  a larger flow, such as opening a settings dialog that a rule in another frame
+  then handles. Utility rules are checked before all others.
+- **Custom methods**: a method with `"custom": true` never runs by itself, only
+  through a `runmethod` action. The engine uppercases the name it is given, so
+  give custom methods uppercase names.
+
+```json
+{ "name": "REJECT_ALL", "custom": true, "action": { "type": "click", "target": { "selector": ".reject" } } }
+```
+
+### Actions
+
+- **`multiclick`**: clicks every element that matches the target, without
+  waiting in between.
+- **`runrooted`**: finds the target, then runs `action` with every search
+  inside it. With `"ignoreOldRoot": true` the target is looked up in the whole
+  page, even inside a `foreach` or another `runrooted`.
+- **`runmethod`**: runs the custom method named in `method`. Avoid methods
+  that end up calling themselves: the engine doesn't stop that loop.
+- **`ifallowall`** / **`ifallownone`**: run `trueAction` when the user allows
+  every consent category (or none), and `falseAction` otherwise.
+- **`click` options**:
+  - `openInTab`: sends a ctrl+shift click.
+  - `timeout`: the number of milliseconds to wait before and after clicking a
+    visible element.
+  - `noTimeout`: skips that wait.
+- **`hide` options**:
+  - `hideFromDetection`: the element no longer counts as displayed
+    (`displayFilter`), even after it is shown again.
+  - `forceHide`: see [Differences in the Upod engine](#differences-in-the-upod-engine).
+
+```json
+{
+  "type": "runrooted",
+  "target": { "selector": "#consent-dialog" },
+  "action": { "type": "multiclick", "target": { "selector": "input:checked" } }
+}
+```
+
+### Matchers
+
+- **`url`**: matches the URL of the top frame, also from inside an iframe.
+  - `url` can be a string or a list. It matches when the URL contains one of
+    them.
+  - `"regexp": true` treats them as regular expressions.
+  - `"negated": true` inverts the result.
+- **`onoff`**: a switch that shows its state through two elements,
+  `onMatcher` and `offMatcher`, which are both target selections. Exactly one
+  of them must be found. In a consent, the engine clicks `trueAction` or
+  `falseAction` only when the switch is in the wrong state.
+- **`checkbox`**: also takes `"negated": true`.
+
+```json
+{ "type": "url", "url": ["example.com", "example.nl"] }
+```
+
+### DOM selection
+
+- `textFilter` can be a list. The element matches when its text contains any
+  of them.
+- `styleFilters`: a list of `{ "option": "display", "value": "none",
+  "negated": true }` checks against the element's computed style.
+- `childFilterNegated`: keeps the elements that do **not** contain the
+  `childFilter`.
+
+## Differences in the Upod engine
+
+The rules are the same, but the Upod engine runs some of them differently:
+
+- **Hiding**: classic shrinks the banner into a small preview with a progress
+  box while it works. Upod makes the banner invisible (opacity 0) and shows it
+  again once the rule is done. `forceHide` therefore has no effect in Upod.
+- **Showing check**: when a banner is present but not yet showing, classic
+  checks again up to 5 times, 250 ms apart. Upod checks again up to 3 times.
+- **Giving up**: classic stops looking after 5 seconds. In Upod that time is a
+  setting, and it reports a banner that was present but never showed
+  separately from no banner at all.
+- **Debug settings**: classic's debug switches (slow clicks, painting
+  matchers, skipping steps) don't exist in Upod.
+
+## Rule format reference
+
+The reference below comes from the Consent-O-Matic documentation.
 
 ### Rule elements
 
@@ -450,7 +491,7 @@ Example:
 
 #### Hide
 
-This action sets CSS class 'ConsentOMatic-CMP-Hider' on the DOM selection. The default CSS rules will then set opacity to 0 on the element.
+This action hides the DOM selection while the rest of the rule runs. How it hides differs per engine, see [Differences in the Upod engine](#differences-in-the-upod-engine).
 
 Example:
 
@@ -665,3 +706,8 @@ Putting it all together, here is a full example of a CMP "MyCMP" that has 2 cons
    }
 }
 ```
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The rule format, many of the rules and the
+reference above come from Consent-O-Matic by CAVI, Aarhus University.
